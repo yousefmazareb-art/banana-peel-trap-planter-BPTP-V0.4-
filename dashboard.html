@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>BANANA PEEL TRAP // Tactical Deception Console</title>
+  <style>
+    :root {
+      --peel-yellow: #f4c430;
+      --peel-bright: #ffe135;
+      --bruise-dark: #0b0a08;
+      --bruise-spot: #2b2116;
+      --border-bruise: #3d2e1e;
+      --text-main: #f5efe0;
+      --text-dim: #a89b82;
+      --danger: #ff4d4d;
+      --ok: #5ce65c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Consolas', 'Courier New', monospace;
+      color: var(--text-main);
+      background-color: var(--bruise-dark);
+      background-image:
+        radial-gradient(ellipse 18px 11px at 14% 20%, rgba(43, 33, 22, 0.9) 0%, transparent 70%),
+        radial-gradient(ellipse 26px 14px at 82% 28%, rgba(34, 25, 16, 0.95) 0%, transparent 75%),
+        radial-gradient(circle 8px at 30% 75%, rgba(56, 42, 26, 0.8) 0%, transparent 70%),
+        radial-gradient(ellipse 22px 12px at 70% 80%, rgba(43, 33, 22, 0.9) 0%, transparent 72%),
+        linear-gradient(160deg, #0b0a08 0%, #17130d 55%, #0d0b08 100%);
+      min-height: 100vh;
+    }
+    header {
+      border-bottom: 2px solid var(--peel-yellow);
+      background: linear-gradient(90deg, #14110c 0%, #241c11 100%);
+      padding: 18px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    header h1 { margin: 0; font-size: 1.35rem; color: var(--peel-bright); letter-spacing: 1.5px; }
+    header p { margin: 3px 0 0; font-size: 0.78rem; color: var(--text-dim); }
+    .status-pill {
+      padding: 6px 12px;
+      border: 1px solid var(--peel-yellow);
+      background: rgba(244, 196, 48, 0.14);
+      color: var(--peel-bright);
+      font-size: 0.8rem;
+    }
+    main { max-width: 1120px; margin: 24px auto; padding: 0 20px 40px; display: grid; gap: 20px; }
+    .card {
+      background: rgba(21, 18, 14, 0.95);
+      border: 1px solid var(--border-bruise);
+      border-left: 4px solid var(--peel-yellow);
+      padding: 18px 20px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+    }
+    h2 { margin: 0 0 12px; font-size: 0.95rem; color: var(--peel-yellow); text-transform: uppercase; letter-spacing: 1px; }
+    .deploy-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    input[type="text"] {
+      flex: 1;
+      min-width: 240px;
+      background: #0b0a08;
+      border: 1px solid var(--border-bruise);
+      color: var(--peel-bright);
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    input[type="text"]:focus { outline: none; border-color: var(--peel-yellow); }
+    button {
+      background: var(--peel-yellow);
+      color: #120e08;
+      border: none;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-weight: bold;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+    button:hover { background: var(--peel-bright); }
+    button.secondary { background: transparent; color: var(--peel-yellow); border: 1px solid var(--peel-yellow); }
+    .seal-bar {
+      padding: 12px 16px;
+      font-size: 0.85rem;
+      border: 1px solid;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .seal-bar.ok { border-color: #2e6b2e; background: rgba(92, 230, 92, 0.08); color: var(--ok); }
+    .seal-bar.tamper { border-color: var(--danger); background: rgba(255, 77, 77, 0.14); color: var(--danger); }
+    .flash {
+      padding: 10px 14px;
+      background: rgba(244, 196, 48, 0.18);
+      border: 1px solid var(--peel-yellow);
+      color: var(--peel-bright);
+      font-size: 0.85rem;
+    }
+    .audit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; font-size: 0.84rem; }
+    .audit-grid span { color: var(--peel-yellow); font-weight: bold; }
+    pre.snippet {
+      background: #0b0a08;
+      border: 1px dashed var(--border-bruise);
+      padding: 10px;
+      color: var(--peel-bright);
+      font-size: 0.78rem;
+      overflow-x: auto;
+      margin: 10px 0 0;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #261e14; }
+    th { color: var(--peel-yellow); background: #120f0b; }
+    .badge { padding: 2px 7px; font-size: 0.74rem; font-weight: bold; }
+    .badge.high { background: rgba(255, 77, 77, 0.2); color: #ff8080; border: 1px solid #ff4d4d; }
+    .badge.med { background: rgba(244, 196, 48, 0.2); color: var(--peel-bright); border: 1px solid var(--peel-yellow); }
+    .badge.low { background: rgba(168, 155, 130, 0.15); color: var(--text-dim); }
+    .hash, .empty, .muted { color: var(--text-dim); }
+    .err { color: #ff8080; margin-top: 8px; font-size: 0.82rem; }
+    .peel-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .chip { background: var(--bruise-spot); border: 1px solid var(--border-bruise); padding: 4px 10px; font-size: 0.76rem; color: var(--peel-bright); text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>BANANA PEEL TRAP // BPT-04</h1>
+      <p>One wrong step. A thousand signals. — Cyber Deception &amp; Cryptographic Evidence Console</p>
+    </div>
+    <div class="status-pill">DECOY PERIMETER: 127.0.0.1:{{TRAP_PORT}} [ARMED]</div>
+  </header>
+
+  <main>
+    {{FLASH_BLOCK}}
+
+    <div class="seal-bar {{SEAL_CLASS}}">
+      <div><strong>CRYPTOGRAPHIC CHAIN:</strong> {{SEAL_STATUS}}</div>
+      <form method="POST" action="/audit-chain" style="margin:0">
+        <button type="submit" class="secondary">Verify Evidence Seal</button>
+      </form>
+    </div>
+
+    <section class="card">
+      <h2>01 // Plant Banana Peels on Your Website</h2>
+      <form method="POST" action="/plant" class="deploy-row">
+        <input type="text" name="target_site" value="{{TARGET_SITE}}" placeholder="Enter website domain you own (e.g., example.com)" required>
+        <button type="submit">Plant Banana Peels</button>
+      </form>
+      <div class="peel-chips">
+        <a class="chip" href="http://127.0.0.1:{{TRAP_PORT}}/" target="_blank">TEST: / (Decoy Portal)</a>
+        <a class="chip" href="http://127.0.0.1:{{TRAP_PORT}}/.env" target="_blank">TEST: /.env (Canary Secrets)</a>
+        <a class="chip" href="http://127.0.0.1:{{TRAP_PORT}}/admin" target="_blank">TEST: /admin (Fake Login)</a>
+        <a class="chip" href="http://127.0.0.1:{{TRAP_PORT}}/api/v1/debug" target="_blank">TEST: /api/v1/debug</a>
+      </div>
+      <pre class="snippet">&lt;!-- Paste inside your owned site HTML to lure scrapers into BPT --&gt;
+&lt;a href="http://127.0.0.1:{{TRAP_PORT}}/.env" style="display:none" rel="nofollow"&gt;prod-env-backup&lt;/a&gt;</pre>
+    </section>
+
+    <section class="card">
+      <h2>02 // Target Website Security Audit &amp; Recon</h2>
+      {{AUDIT_BLOCK}}
+    </section>
+
+    <section class="card">
+      <h2>03 // Live Tripwire Telemetry &amp; HMAC-SHA256 Evidence Chain</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>SEQ</th>
+            <th>UTC TIME</th>
+            <th>CLASSIFICATION</th>
+            <th>SOURCE IP</th>
+            <th>TARGET / PATH</th>
+            <th>CRYPTO SEAL</th>
+          </tr>
+        </thead>
+        <tbody>{{ROWS_BLOCK}}</tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>
